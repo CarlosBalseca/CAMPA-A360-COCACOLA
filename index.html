@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grita Tu Mejor Gol - Coca-Cola</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,500;0,800;1,800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        coca: {
+                            red: '#F40009',
+                            dark: '#A60006',
+                            black: '#111111'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Poppins', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { margin: 0; overflow: hidden; background-color: #000; }
+        
+        /* Ocultar barra de scroll para que se vea limpio */
+        ::-webkit-scrollbar { display: none; }
+        * { -ms-overflow-style: none; scrollbar-width: none; }
+
+        .slide {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            display: block; 
+            opacity: 0;
+            transition: opacity 0.5s ease-in-out, transform 0.5s ease-in-out;
+            transform: scale(0.95);
+            pointer-events: none;
+            overflow-y: auto;
+            overflow-x: hidden;
+        }
+        
+        .slide-content {
+            margin: 0 auto;
+            width: 100%;
+            max-w: 1200px;
+            min-height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 3rem 1.5rem 6rem 1.5rem;
+        }
+
+        @media (min-width: 768px) {
+            .slide-content { padding: 4rem 4rem 6rem 4rem; }
+        }
+
+        .slide.active {
+            opacity: 1;
+            transform: scale(1);
+            pointer-events: auto;
+            z-index: 10;
+        }
+        
+        .pattern-bg {
+            background-image: radial-gradient(circle at center, rgba(255,255,255,0.1) 2px, transparent 2px);
+            background-size: 30px 30px;
+        }
+        
+        /* SOMBRAS BASE */
+        .text-shadow { text-shadow: 4px 4px 0px rgba(0,0,0,0.4); }
+        .text-shadow-sm { text-shadow: 2px 2px 0px rgba(0,0,0,0.6); }
+
+        /* --- ANIMACIONES Y EFECTOS --- */
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-12px); }
+        }
+        .animate-float { animation: float 4s ease-in-out infinite; }
+        .animate-float-delayed { animation: float 4s ease-in-out infinite 2s; }
+
+        @keyframes pulse-neon {
+            0%, 100% { text-shadow: 0 0 10px rgba(244,0,9,0.8), 0 0 20px rgba(244,0,9,0.6); transform: scale(1) skewX(-6deg); }
+            50% { text-shadow: 0 0 20px rgba(244,0,9,1), 0 0 40px rgba(244,0,9,0.8), 0 0 60px rgba(244,0,9,0.6); transform: scale(1.02) skewX(-6deg); }
+        }
+        .neon-glow { animation: pulse-neon 2s infinite; }
+        .neon-text-static { text-shadow: 0 0 15px rgba(244,0,9,0.8), 0 0 30px rgba(244,0,9,0.4); }
+        .neon-border { box-shadow: 0 0 15px rgba(244,0,9,0.5), inset 0 0 10px rgba(244,0,9,0.2); border-color: rgba(244,0,9,0.7); }
+        .hover-neon-border:hover { box-shadow: 0 0 25px rgba(244,0,9,0.7), inset 0 0 15px rgba(244,0,9,0.4); border-color: #F40009; }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .slide.active .fade-up-1 { animation: fadeInUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards; animation-delay: 0.1s; opacity: 0; }
+        .slide.active .fade-up-2 { animation: fadeInUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards; animation-delay: 0.3s; opacity: 0; }
+        .slide.active .fade-up-3 { animation: fadeInUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards; animation-delay: 0.5s; opacity: 0; }
+        .slide.active .fade-up-4 { animation: fadeInUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards; animation-delay: 0.7s; opacity: 0; }
+        .slide.active .fade-up-5 { animation: fadeInUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards; animation-delay: 0.9s; opacity: 0; }
+    </style>
+</head>
+<body class="text-white font-sans antialiased selection:bg-white selection:text-coca-red relative w-screen h-screen">
+
+    <div id="presentation" class="w-full h-full relative overflow-hidden bg-coca-black">
+        
+        <div class="slide active bg-coca-red pattern-bg relative text-center items-center justify-center">
+            <img src="./img/imagen-portada.jpg" class="absolute inset-0 w-full h-full object-cover opacity-20 mix-blend-multiply" alt="">
+            <div class="relative z-10 slide-content items-center">
+                <h1 class="fade-up-1 text-6xl sm:text-7xl lg:text-9xl font-extrabold italic tracking-tighter uppercase mb-4 text-shadow transform -skew-x-6 neon-text-static">GRITA TU<br>MEJOR GOL</h1>
+                <div class="fade-up-2 w-24 h-1 bg-white mx-auto my-6 rounded shadow-[0_0_15px_white]"></div>
+                <h2 class="fade-up-3 text-xl sm:text-2xl lg:text-3xl font-medium mb-8 text-shadow-sm tracking-wide">Diseño de una Campaña CIM 360°</h2>
+            </div>
+        </div>
+
+        <div class="slide bg-coca-black relative overflow-hidden">
+            <div class="absolute inset-0 bg-[linear-gradient(rgba(244,0,9,0.1)_1px,transparent_1px),linear-gradient(90deg,rgba(244,0,9,0.1)_1px,transparent_1px)] bg-[size:40px_40px] opacity-30"></div>
+            
+            <div class="slide-content mx-auto items-center relative w-full h-full justify-center py-20">
+                <h2 class="text-4xl sm:text-5xl lg:text-7xl font-extrabold mb-8 lg:mb-16 uppercase tracking-widest text-shadow neon-text-static">
+                    LOS EQUIPOS
+                </h2>
+
+                <div class="flex w-full max-w-6xl items-center justify-between relative mt-4">
+                    
+                    <div class="flex-1 flex flex-col items-center z-10 w-1/2">
+                        <h3 class="text-xl sm:text-3xl lg:text-4xl font-bold mb-6 sm:mb-10 text-white bg-coca-red px-4 sm:px-8 py-2 rounded-xl transform -skew-x-6 border-2 border-white neon-border shadow-2xl uppercase tracking-wider">
+                            Clientes
+                        </h3>
+                        <div class="flex flex-wrap justify-center gap-4 sm:gap-6">
+                            <img src="./img/personaje 4-100.jpg" class="w-20 h-20 sm:w-32 sm:h-32 lg:w-40 lg:h-40 object-cover rounded-full border-4 border-coca-red shadow-[0_0_20px_rgba(244,0,9,0.6)]">
+                            <img src="./img/personaje 5-100.jpg" class="w-20 h-20 sm:w-32 sm:h-32 lg:w-40 lg:h-40 object-cover rounded-full border-4 border-coca-red shadow-[0_0_20px_rgba(244,0,9,0.6)]">
+                        </div>
+                    </div>
+
+                    <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-50">
+                        <div class="w-16 h-16 sm:w-24 sm:h-24 lg:w-32 lg:h-32 bg-black rounded-full flex items-center justify-center border-4 border-white shadow-[0_0_30px_rgba(255,255,255,0.8)]">
+                            <span class="text-2xl sm:text-4xl lg:text-6xl font-black italic text-white neon-text-static">VS</span>
+                        </div>
+                    </div>
+
+                    <div class="flex-1 flex flex-col items-center z-10 w-1/2">
+                        <h3 class="text-xl sm:text-3xl lg:text-4xl font-bold mb-6 sm:mb-10 text-coca-black bg-white px-4 sm:px-8 py-2 rounded-xl transform -skew-x-6 border-2 border-coca-red shadow-[0_0_20px_rgba(255,255,255,0.6)] uppercase tracking-wider text-center">
+                            Agencia<br class="block sm:hidden"> Creativa
+                        </h3>
+                        <div class="flex flex-wrap justify-center gap-3 sm:gap-6 max-w-[400px]">
+                            <img src="./img/personaje 1-100.jpg" class="w-16 h-16 sm:w-24 sm:h-24 lg:w-28 lg:h-28 object-cover rounded-full border-4 border-white shadow-[0_0_20px_rgba(255,255,255,0.6)]">
+                            <img src="./img/personaje 2-100.jpg" class="w-16 h-16 sm:w-24 sm:h-24 lg:w-28 lg:h-28 object-cover rounded-full border-4 border-white shadow-[0_0_20px_rgba(255,255,255,0.6)]">
+                            <img src="./img/personaje 3-100.jpg" class="w-16 h-16 sm:w-24 sm:h-24 lg:w-28 lg:h-28 object-cover rounded-full border-4 border-white shadow-[0_0_20px_rgba(255,255,255,0.6)]">
+                            <img src="./img/personaje 6-100.jpg" class="w-16 h-16 sm:w-24 sm:h-24 lg:w-28 lg:h-28 object-cover rounded-full border-4 border-white shadow-[0_0_20px_rgba(255,255,255,0.6)]">
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="slide bg-coca-black">
+            <div class="slide-content mx-auto">
+                <span class="fade-up-1 text-coca-red font-bold text-lg lg:text-xl tracking-widest uppercase mb-2 block neon-text-static">1. Análisis de Marca</span>
+                <h2 class="fade-up-1 text-4xl sm:text-5xl lg:text-7xl font-extrabold mb-8 leading-tight">¿DÓNDE ESTAMOS<br><span class="text-coca-red neon-text-static">PARADOS?</span></h2>
+                <div class="flex flex-col lg:flex-row gap-8 items-center">
+                    <div class="flex-1 grid gap-6">
+                        <div class="fade-up-2 bg-white/5 border border-white/10 p-6 rounded-2xl backdrop-blur-md hover:bg-white/10 hover-neon-border transition duration-300 transform hover:-translate-y-1">
+                            <h3 class="text-xl lg:text-2xl font-bold mb-3 flex items-center"><span class="w-3 h-3 rounded-full bg-coca-red shadow-[0_0_10px_#F40009] mr-3 animate-pulse"></span>El Contexto</h3>
+                            <p class="text-base lg:text-lg text-gray-300 leading-relaxed">Coca-Cola es la bebida oficial de la mesa ecuatoriana y de la pasión por el fútbol.</p>
+                        </div>
+                        <div class="fade-up-3 bg-white/5 border border-white/10 p-6 rounded-2xl backdrop-blur-md hover:bg-white/10 hover-neon-border transition duration-300 transform hover:-translate-y-1">
+                            <h3 class="text-xl lg:text-2xl font-bold mb-3 flex items-center"><span class="w-3 h-3 rounded-full bg-coca-red shadow-[0_0_10px_#F40009] mr-3 animate-pulse"></span>El Problema</h3>
+                            <p class="text-base lg:text-lg text-gray-300 leading-relaxed">Se vienen las Eliminatorias/Mundial y el ruido es brutal. Ser solo un logo en la valla del estadio ya no es suficiente.</p>
+                        </div>
+                    </div>
+                    <div class="fade-up-4 flex-1 w-full relative h-48 lg:h-80 rounded-2xl overflow-hidden bg-white/5 border border-white/10 flex items-center justify-center animate-float shadow-2xl">
+                        <img src="./img/imagen-cocacola.jpg" class="absolute inset-0 w-full h-full object-cover z-10" alt="Botella de Coca-Cola">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide bg-white text-coca-black">
+            <div class="slide-content max-w-5xl mx-auto">
+                <span class="fade-up-1 text-coca-red font-bold text-lg lg:text-xl tracking-widest uppercase mb-2 block">Nuestro Requerimiento</span>
+                <h2 class="fade-up-1 text-4xl sm:text-5xl lg:text-7xl font-extrabold mb-8 leading-tight">EL RETO DE LA<br><span class="text-coca-red">AGENCIA</span></h2>
+                <div class="flex flex-col space-y-4 lg:space-y-6">
+                    <div class="fade-up-2 flex border-l-8 border-coca-red pl-6 py-2 transform hover:translate-x-2 transition duration-300">
+                        <div>
+                            <h3 class="text-2xl lg:text-3xl font-bold mb-2">La Oportunidad</h3>
+                            <p class="text-base lg:text-xl text-gray-600">Transformar la visibilidad pasiva de la marca en pura acción medible.</p>
+                        </div>
+                    </div>
+                    <div class="fade-up-3 flex border-l-8 border-coca-red pl-6 py-2 transform hover:translate-x-2 transition duration-300">
+                        <div>
+                            <h3 class="text-2xl lg:text-3xl font-bold mb-2">El Reto</h3>
+                            <p class="text-base lg:text-xl text-gray-600">Desarrollar una campaña CIM que integre múltiples canales físicos y digitales sin fricción.</p>
+                        </div>
+                    </div>
+                    <div class="fade-up-4 flex border-l-8 border-coca-red pl-6 py-2 transform hover:translate-x-2 transition duration-300">
+                        <div>
+                            <h3 class="text-2xl lg:text-3xl font-bold mb-2">El Foco</h3>
+                            <p class="text-base lg:text-xl text-gray-600">Mantener un mensaje coherente utilizando herramientas modernas e Inteligencia Artificial.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide bg-coca-red pattern-bg">
+            <div class="slide-content mx-auto">
+                <span class="fade-up-1 text-white/70 font-bold text-lg lg:text-xl tracking-widest uppercase mb-2 block">2. Análisis del Consumidor</span>
+                <h2 class="fade-up-1 text-4xl sm:text-5xl lg:text-7xl font-extrabold mb-8 text-shadow">NUESTRO JUGADOR<br>ESTRELLA</h2>
+                <div class="flex flex-col lg:flex-row gap-8 items-stretch">
+                    <div class="fade-up-2 flex-1 bg-black/20 p-6 lg:p-10 rounded-3xl backdrop-blur-md border border-white/20 hover:bg-black/30 transition duration-300 flex flex-col justify-center">
+                        <h3 class="text-3xl lg:text-4xl font-bold mb-6 text-white text-shadow-sm">El Hincha</h3>
+                        <ul class="space-y-4 lg:space-y-6 text-base lg:text-xl text-white/90">
+                            <li class="flex items-start transform hover:translate-x-1 transition">
+                                <span class="text-3xl mr-4 animate-float">🎯</span> 
+                                <span><strong>Perfil:</strong> Jóvenes ecuatorianos (Gen Z y Millennials), apasionados por La Tri.</span>
+                            </li>
+                            <li class="flex items-start transform hover:translate-x-1 transition">
+                                <span class="text-3xl mr-4 animate-float-delayed">📱</span> 
+                                <span><strong>Comportamiento:</strong> Hiperconectados en doble pantalla: sufren el partido en TV y lo comentan en TikTok e Instagram.</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="fade-up-3 flex-1 relative min-h-[250px] rounded-3xl overflow-hidden bg-black/10 border border-white/20 flex items-center justify-center animate-float shadow-2xl">
+                        <img src="./img/imagen-hincha.jpg" class="absolute inset-0 w-full h-full object-cover z-10" alt="Hincha ecuatoriano">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide bg-coca-black text-center relative overflow-hidden">
+            <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-coca-red/10 rounded-full blur-[100px]"></div>
+            
+            <div class="relative z-10 slide-content max-w-5xl mx-auto">
+                <span class="fade-up-1 text-coca-red font-bold text-lg lg:text-xl tracking-widest uppercase mb-6 block neon-text-static">La Verdad Oculta (Insight Emocional)</span>
+                <h2 class="fade-up-2 text-3xl sm:text-4xl lg:text-6xl font-light italic leading-tight text-white/90">
+                    "Mi grito de gol es mi forma de entrar a la cancha, aunque esté a miles de kilómetros. <br><br>
+                    <span class="font-extrabold text-coca-red not-italic text-4xl sm:text-5xl lg:text-7xl leading-none block mt-4 neon-text-static animate-pulse">Si no lo grito con el alma, no lo estoy viviendo de verdad"</span>
+                </h2>
+            </div>
+        </div>
+
+        <div class="slide bg-white text-coca-black">
+            <div class="slide-content mx-auto">
+                <span class="fade-up-1 text-coca-red font-bold text-lg lg:text-xl tracking-widest uppercase mb-2 block">3. Propuesta Estratégica</span>
+                <h2 class="fade-up-1 text-4xl sm:text-5xl lg:text-7xl font-extrabold mb-8">LA JUGADA<br>MAESTRA</h2>
+                
+                <div class="grid lg:grid-cols-2 gap-6 w-full">
+                    <div class="fade-up-2 bg-gray-50 p-6 rounded-3xl border border-gray-200 shadow hover:shadow-lg hover:border-coca-red/30 transition duration-300">
+                        <div class="w-12 h-12 bg-coca-red text-white rounded-xl flex items-center justify-center text-2xl mb-4 shadow-md">🎯</div>
+                        <h3 class="text-xl font-bold mb-2 text-coca-black">Objetivo de Comunicación</h3>
+                        <p class="text-sm lg:text-base text-gray-600">Posicionar a Coca-Cola como el canal oficial de expresión del hincha ecuatoriano durante el Mundial, Generando interacción transformando la pasión en participación medible y contenido viral.</p>
+                    </div>
+                    <div class="fade-up-3 bg-gray-50 p-6 rounded-3xl border border-gray-200 shadow hover:shadow-lg hover:border-coca-black/30 transition duration-300">
+                        <div class="w-12 h-12 bg-coca-black text-white rounded-xl flex items-center justify-center text-2xl mb-4 shadow-md">💎</div>
+                        <h3 class="text-xl font-bold mb-2 text-coca-black">Propuesta de Valor</h3>
+                        <p class="text-sm lg:text-base text-gray-600">Coca-Cola convierte tu pasión en experiencias reales y la premia: tu grito no solo se siente, se registra, se comparte y te acerca a vivir el Mundial.</p>
+                    </div>
+                    <div class="fade-up-4 bg-coca-red text-white p-6 rounded-3xl border border-coca-red shadow hover:shadow-lg transform transition duration-300">
+                        <div class="w-12 h-12 bg-white text-coca-red rounded-xl flex items-center justify-center text-2xl mb-4 shadow-md font-black">!</div>
+                        <h3 class="text-xl font-bold mb-2">Mensaje Central / Big Idea</h3>
+                        <p class="text-lg lg:text-xl font-bold italic tracking-wide">"Grita tu mejor gol"</p>
+                        <p class="text-sm lg:text-base text-white/80 mt-1">Es tu forma de jugar el partido.</p>
+                    </div>
+                    <div class="fade-up-5 bg-gray-900 text-white p-6 rounded-3xl border border-gray-800 shadow hover:shadow-lg transition duration-300">
+                        <div class="w-12 h-12 bg-white/10 text-white rounded-xl flex items-center justify-center text-2xl mb-4 shadow-md">🚀</div>
+                        <h3 class="text-xl font-bold mb-2">Rol de la Marca en el Consumidor</h3>
+                        <p class="text-sm lg:text-base text-gray-300">Coca-Cola deja de ser una bebida para convertirse en un amplificador de la emoción del hincha.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide bg-coca-black">
+            <div class="slide-content mx-auto">
+                <span class="fade-up-1 text-coca-red font-bold text-lg lg:text-xl tracking-widest uppercase mb-2 block neon-text-static">4. Estrategia de CIM</span>
+                <h2 class="fade-up-1 text-3xl sm:text-4xl lg:text-6xl font-extrabold mb-6 leading-tight">EL GRITO SE CONVIERTE EN <span class="text-coca-red neon-text-static">DATA Y ACCIÓN</span></h2>
+                <p class="fade-up-2 text-lg text-gray-300 mb-8 max-w-4xl">El grito del hincha se convierte en data, contenido y participación dentro de un sistema integrado donde cada punto de contacto alimenta al otro. Todo el ecosistema vive bajo la misma idea: el grito. Los códigos se registran en un <strong class="text-white">Micro Sitio centralizado</strong>.</p>
+                
+                <h3 class="fade-up-3 text-2xl font-bold mb-6 text-white border-b-2 border-coca-red inline-block pb-2">Customer Journey</h3>
+                
+                <div class="fade-up-4 flex flex-col md:flex-row justify-between items-stretch gap-4 relative">
+                    <div class="hidden md:block absolute top-1/2 left-10 right-10 h-1 bg-white/20 transform -translate-y-1/2 z-0"></div>
+                    
+                    <div class="flex-1 bg-white/10 p-5 rounded-2xl border border-white/20 z-10 text-center hover:bg-coca-red hover:border-coca-red transition duration-300">
+                        <div class="text-3xl mb-2">👀</div>
+                        <h4 class="font-bold text-white mb-1">Descubrimiento</h4>
+                        <p class="text-xs text-gray-300">Ve clips virales en TikTok e influencers.</p>
+                    </div>
+                    <div class="flex-1 bg-white/10 p-5 rounded-2xl border border-white/20 z-10 text-center hover:bg-coca-red hover:border-coca-red transition duration-300">
+                        <div class="text-3xl mb-2">🗣️</div>
+                        <h4 class="font-bold text-white mb-1">Interacción</h4>
+                        <p class="text-xs text-gray-300">Va a la cabina o sube su video gritando.</p>
+                    </div>
+                    <div class="flex-1 bg-white/10 p-5 rounded-2xl border border-white/20 z-10 text-center hover:bg-coca-red hover:border-coca-red transition duration-300">
+                        <div class="text-3xl mb-2">🎟️</div>
+                        <h4 class="font-bold text-white mb-1">Conversión</h4>
+                        <p class="text-xs text-gray-300">Recibe código y entra al micrositio.</p>
+                    </div>
+                    <div class="flex-1 bg-white/10 p-5 rounded-2xl border border-white/20 z-10 text-center hover:bg-coca-red hover:border-coca-red transition duration-300">
+                        <div class="text-3xl mb-2">🎁</div>
+                        <h4 class="font-bold text-white mb-1">Recompensa</h4>
+                        <p class="text-xs text-gray-300">Participa y gana premios exclusivos.</p>
+                    </div>
+                    <div class="flex-1 bg-white/10 p-5 rounded-2xl border border-white/20 z-10 text-center hover:bg-coca-red hover:border-coca-red transition duration-300">
+                        <div class="text-3xl mb-2">🔥</div>
+                        <h4 class="font-bold text-white mb-1">Amplificación</h4>
+                        <p class="text-xs text-gray-300">Su contenido puede volverse viral.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide bg-coca-black relative overflow-hidden">
+            <div class="slide-content mx-auto">
+                <span class="fade-up-1 text-coca-red font-bold text-lg lg:text-xl tracking-widest uppercase mb-2 block neon-text-static">Activaciones Físicas y Experiencias (Offline)</span>
+                <h2 class="fade-up-1 text-4xl sm:text-5xl lg:text-6xl font-extrabold mb-8 text-white">CANCHA OFFLINE</h2>
+                
+                <div class="flex flex-col lg:flex-row gap-8 items-stretch w-full">
+                    
+                    <div class="flex-1 flex flex-col gap-6">
+                        <div class="fade-up-2 w-full h-64 lg:h-[400px] bg-white/5 border border-white/20 rounded-3xl relative overflow-hidden flex items-center justify-center neon-border shadow-2xl">
+                            <img src="./img/imagen-cabina-de-los-gritos.jpg" class="absolute inset-0 w-full h-full object-cover z-10 hover:scale-105 transition duration-700" alt="Cabina de Gritos">
+                        </div>
+                    </div>
+                    
+                    <div class="flex-1 flex flex-col gap-5 justify-center">
+                        <div class="fade-up-3 bg-white/10 p-5 lg:p-6 rounded-3xl border border-white/20 hover:border-coca-red hover:bg-white/15 transition duration-300">
+                            <h3 class="text-xl font-bold mb-2 text-coca-red flex items-center"><span class="text-2xl mr-2">📍</span> Las Cabinas de Gritos</h3>
+                            <p class="text-sm lg:text-base text-gray-300">Instalaremos cabinas insonorizadas tipo estadio en los principales malls de Ecuador.</p>
+                        </div>
+                        
+                        <div class="fade-up-4 bg-white text-coca-black p-5 lg:p-6 rounded-3xl border border-white/20 hover:scale-[1.02] transition duration-300 shadow-xl">
+                            <h3 class="text-xl font-bold mb-2 text-coca-red flex items-center"><span class="text-2xl mr-2">🎤</span> Dinámica</h3>
+                            <p class="text-sm lg:text-base text-gray-800">Las cabinas funcionarán exactamente como una máquina expendedora tradicional, pero con un twist increíble: <strong>¡en vez de meterle monedas, se le dan gritos!</strong> Entran dos personas a un reto 1v1 y deben gritar "¡GOOOOOL!" lo más fuerte posible. Al final del grito, la misma cabina les dispensa automáticamente una Coca-Cola gratis a los participantes, junto con un ticket impreso que contiene el código de participación para el sorteo final.</p>
+                        </div>
+
+                        <div class="fade-up-5 bg-coca-red p-6 rounded-3xl shadow-xl shadow-coca-red/20 transform hover:-translate-y-1 transition duration-300">
+                            <h3 class="text-xl font-bold mb-2 text-white flex items-center"><span class="text-2xl mr-2">🤖</span> El componente disruptivo y Automatización</h3>
+                            <p class="text-sm lg:text-base text-white/90">La máquina tiene una cámara integrada que transmite un Live en YouTube 24/7. Además, tendremos bots de IA encargados automáticamente de agarrar los pedazos donde la gente grita de forma más épica o graciosa, y publicarlos directamente en TikTok para lograr un mayor alcance y viralidad.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide bg-white text-coca-black">
+            <div class="slide-content mx-auto">
+                <span class="fade-up-1 text-coca-red font-bold text-lg lg:text-xl tracking-widest uppercase mb-2 block">Estrategia Digital y Redes Sociales</span>
+                <h2 class="fade-up-1 text-4xl sm:text-5xl lg:text-6xl font-extrabold mb-8">LA CANCHA DIGITAL</h2>
+                <div class="flex flex-col lg:flex-row gap-8 items-center">
+                    <div class="flex-1 space-y-4 w-full">
+                        <div class="fade-up-2 flex items-start bg-gray-50 border border-gray-200 p-4 rounded-2xl shadow-sm hover:shadow-md transition">
+                            <div class="text-3xl mr-4 mt-1">📱</div>
+                            <div>
+                                <h3 class="text-lg font-bold text-coca-red mb-1">El Reto Digital</h3>
+                                <p class="text-sm text-gray-700">Los usuarios que no puedan ir a la cabina suben un video a IG o TikTok gritando su mejor gol usando el hashtag <strong>#GritaTuMejorGol</strong> y etiquetando a @CocaColaEcuador.</p>
+                            </div>
+                        </div>
+                        <div class="fade-up-3 flex items-start bg-gray-50 border border-gray-200 p-4 rounded-2xl shadow-sm hover:shadow-md transition">
+                            <div class="text-3xl mr-4 mt-1">🔥</div>
+                            <div>
+                                <h3 class="text-lg font-bold text-coca-red mb-1">Contenido Always-on</h3>
+                                <p class="text-sm text-gray-700">Memes en tiempo real durante partidos, reacciones de influencers y clips de "gritos más épicos del día".</p>
+                            </div>
+                        </div>
+                        <div class="fade-up-4 flex items-start bg-gray-50 border border-gray-200 p-4 rounded-2xl shadow-sm hover:shadow-md transition">
+                            <div class="text-3xl mr-4 mt-1">📺</div>
+                            <div>
+                                <h3 class="text-lg font-bold text-coca-red mb-1">Segunda Pantalla</h3>
+                                <p class="text-sm text-gray-700">Mientras ven el partido: Sincronización con momentos del partido. CTA: <em>"Sube tu grito en tiempo real"</em>.</p>
+                            </div>
+                        </div>
+                        <div class="fade-up-5 flex items-start bg-gray-50 border border-gray-200 p-4 rounded-2xl shadow-sm hover:shadow-md transition">
+                            <div class="text-3xl mr-4 mt-1">🏆</div>
+                            <div>
+                                <h3 class="text-lg font-bold text-coca-red mb-1">Gamificación</h3>
+                                <p class="text-sm text-gray-700">Ranking semanal de "los mejores gritos". Pantallas en malls mostrando el TOP 10.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="fade-up-2 flex-1 w-full relative h-[350px] lg:h-[450px] rounded-3xl overflow-hidden bg-black flex items-center justify-center shadow-2xl hover:scale-[1.02] transition duration-500">
+                        <img src="./img/imagen-celular-tiktok.jpg" class="absolute inset-0 w-full h-full object-cover z-10" alt="Mockup Celular TikTok">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide bg-coca-black text-center relative overflow-hidden">
+            <div class="absolute inset-0 bg-[radial-gradient(circle_at_bottom,_var(--tw-gradient-stops))] from-coca-red/30 via-black to-black opacity-80"></div>
+            
+            <div class="relative z-10 slide-content max-w-5xl mx-auto">
+                <span class="fade-up-1 text-coca-red font-bold text-lg lg:text-xl tracking-widest uppercase mb-2 block neon-text-static">Uso de IA y Pauta</span>
+                <h2 class="fade-up-1 text-4xl sm:text-5xl lg:text-6xl font-extrabold mb-10 text-white">IA & PAUTA DIGITAL</h2>
+                
+                <div class="grid lg:grid-cols-2 gap-8 w-full text-left">
+                    <div class="fade-up-2 bg-white/5 p-8 rounded-3xl border border-white/10 hover:bg-white/10 transition duration-300">
+                        <div class="text-5xl mb-4 text-coca-red animate-float">🤖</div>
+                        <h3 class="text-2xl font-bold text-white mb-3">Uso de IA y Automatización</h3>
+                        <ul class="text-gray-300 space-y-3 text-sm lg:text-base">
+                            <li>• Implementaremos un bot de IA de escucha social activo 24/7.</li>
+                            <li>• Cada vez que detecte un video subido con el hashtag y la etiqueta correcta, el bot analizará el contenido.</li>
+                            <li>• Automáticamente le entregará al usuario por DM un código de participación único.</li>
+                        </ul>
+                    </div>
+                    <div class="fade-up-3 bg-white/5 p-8 rounded-3xl border border-white/10 hover:bg-white/10 transition duration-300">
+                        <div class="text-5xl mb-4 text-coca-red animate-float-delayed">🎯</div>
+                        <h3 class="text-2xl font-bold text-white mb-3">Estrategia de Pauta Digital (Media Buying)</h3>
+                        <ul class="text-gray-300 space-y-3 text-sm lg:text-base">
+                            <li>• <strong>Social Ads:</strong> Pauta en TikTok e Instagram amplificando los clips automáticos generados por los bots para generar FOMO.</li>
+                            <li>• <strong>Geofencing:</strong> Anuncios push dirigidos a personas que estén a menos de 1 km de los centros comerciales con las cabinas.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide bg-white text-coca-black">
+            <div class="slide-content max-w-6xl mx-auto">
+                <span class="fade-up-1 text-coca-red font-bold text-lg lg:text-xl tracking-widest uppercase mb-2 block">Relaciones Públicas (PR) y Marketing alternativo</span>
+                <h2 class="fade-up-1 text-4xl sm:text-5xl lg:text-6xl font-extrabold mb-8">RRPP & INFLUENCERS</h2>
+                
+                <div class="grid lg:grid-cols-3 gap-6 w-full mb-8">
+                    <div class="fade-up-2 bg-gray-50 p-6 rounded-2xl shadow-md border-t-4 border-coca-red">
+                        <h3 class="text-xl font-bold mb-3">Kits Rompe Gargantas</h3>
+                        <p class="text-sm text-gray-600 mb-2">Envío de (Coca-Cola + Megáfono + bufanda de la Tri) a periodistas deportivos top, influencers y medios tradicionales invitándolos a transmitir sus programas en vivo desde las cabinas.</p>
+                        <p class="text-sm text-gray-600 mt-2"><strong>Notas de prensa:</strong> <em>“Ecuador grita más fuerte que nunca”</em>.</p>
+                    </div>
+                    <div class="fade-up-3 bg-gray-50 p-6 rounded-2xl shadow-md border-t-4 border-coca-black">
+                        <h3 class="text-xl font-bold mb-3">Cobertura y Alianzas</h3>
+                        <p class="text-sm text-gray-600 mb-2"><strong>Cobertura en TV:</strong> Mejores gritos del día.</p>
+                        <p class="text-sm text-gray-600"><strong>Alianzas con radios deportivas:</strong> Reproducir audios de cabinas.</p>
+                    </div>
+                    <div class="fade-up-4 bg-gray-50 p-6 rounded-2xl shadow-md border-t-4 border-coca-red">
+                        <h3 class="text-xl font-bold mb-3">Rol de Influencers</h3>
+                        <p class="text-sm text-gray-600"><strong>Rol:</strong> Lanzar el reto, ir a cabinas y competir entre ellos.
+                        <br><br><strong>Tipos de influencers:</strong>
+                        <br>• Deportivos (credibilidad)
+                        <br>• Creadores de humor (viralidad)
+                        <br>• Microinfluencers (cercanía)</p>
+                    </div>
+                </div>
+                
+                <div class="fade-up-5 w-full h-32 lg:h-48 bg-black rounded-2xl border border-gray-200 flex items-center justify-center relative overflow-hidden shadow-lg">
+                    <img src="./img/imagen-kit-rompegargantas.jpg" class="absolute inset-0 w-full h-full object-cover z-10 opacity-80" alt="Kit Rompe Gargantas">
+                </div>
+            </div>
+        </div>
+
+        <div class="slide bg-coca-red pattern-bg text-center relative overflow-hidden">
+            <div class="relative z-10 slide-content mx-auto">
+                <span class="fade-up-1 text-white font-bold text-lg lg:text-xl tracking-widest uppercase mb-2 block text-shadow-sm">Centro de Conversión</span>
+                <h2 class="fade-up-1 text-4xl sm:text-5xl lg:text-7xl font-extrabold mb-6 text-white text-shadow">EL MICRO SITIO Y LOS PREMIOS</h2>
+                <p class="fade-up-2 text-lg text-white/90 mb-8 max-w-4xl mx-auto font-medium">Todos los canales están conectados a través del micrositio, donde se centraliza la participación, los datos y la experiencia del usuario, asegurando coherencia y trazabilidad de la campaña.</p>
+                
+                <div class="grid grid-cols-2 lg:grid-cols-5 gap-3 lg:gap-4 w-full">
+                    <div class="fade-up-3 bg-black/40 backdrop-blur-md p-4 lg:p-6 rounded-2xl border-b-4 border-white flex flex-col items-center justify-center transform hover:-translate-y-2 transition duration-300">
+                        <span class="text-4xl lg:text-5xl mb-2 animate-float">✈️</span>
+                        <span class="text-2xl lg:text-3xl font-bold mb-1">20</span>
+                        <span class="text-xs lg:text-sm font-medium text-white/90">Viajes a partido de Ecuador</span>
+                    </div>
+                    <div class="fade-up-3 bg-black/40 backdrop-blur-md p-4 lg:p-6 rounded-2xl border-b-4 border-white flex flex-col items-center justify-center transform hover:-translate-y-2 transition duration-300">
+                        <span class="text-4xl lg:text-5xl mb-2 animate-float-delayed">📺</span>
+                        <span class="text-2xl lg:text-3xl font-bold mb-1">50</span>
+                        <span class="text-xs lg:text-sm font-medium text-white/90">Códigos PPV gratis (casa)</span>
+                    </div>
+                    <div class="fade-up-4 bg-black/40 backdrop-blur-md p-4 lg:p-6 rounded-2xl border-b-4 border-white flex flex-col items-center justify-center transform hover:-translate-y-2 transition duration-300">
+                        <span class="text-4xl lg:text-5xl mb-2 animate-float">🎉</span>
+                        <span class="text-2xl lg:text-3xl font-bold mb-1">3</span>
+                        <span class="text-xs lg:text-sm font-medium text-white/90">Coca-Cola Fest Exclusivos</span>
+                    </div>
+                    <div class="fade-up-4 bg-black/40 backdrop-blur-md p-4 lg:p-6 rounded-2xl border-b-4 border-white flex flex-col items-center justify-center transform hover:-translate-y-2 transition duration-300">
+                        <span class="text-4xl lg:text-5xl mb-2 animate-float-delayed">👕</span>
+                        <span class="text-2xl lg:text-3xl font-bold mb-1">20</span>
+                        <span class="text-xs lg:text-sm font-medium text-white/90">Camisetas de la selección</span>
+                    </div>
+                    <div class="fade-up-5 bg-black/40 backdrop-blur-md p-4 lg:p-6 rounded-2xl border-b-4 border-white flex flex-col items-center justify-center transform hover:-translate-y-2 transition duration-300 col-span-2 lg:col-span-1">
+                        <span class="text-4xl lg:text-5xl mb-2 animate-float">🎒</span>
+                        <span class="text-2xl lg:text-3xl font-bold mb-1">+</span>
+                        <span class="text-xs lg:text-sm font-medium text-white/90">Merch: Vasos, Llaveros, Balones</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide bg-white text-coca-black">
+            <div class="slide-content max-w-5xl mx-auto">
+                <span class="fade-up-1 text-coca-red font-bold text-lg lg:text-xl tracking-widest uppercase mb-2 block">5. KPI’s y Medición</span>
+                <h2 class="fade-up-1 text-4xl sm:text-5xl lg:text-7xl font-extrabold mb-8">EL MARCADOR DEL PARTIDO</h2>
+                <div class="w-full space-y-4 lg:space-y-6">
+                    <div class="fade-up-2 border-l-8 border-coca-red pl-5 py-3 lg:py-5 bg-gray-50 rounded-r-xl shadow-md hover:shadow-lg transform hover:translate-x-2 transition duration-300">
+                        <h3 class="text-2xl lg:text-3xl font-bold text-coca-black mb-1 uppercase flex items-center"><span class="mr-2">📈</span> Alcance</h3>
+                        <p class="text-sm lg:text-lg text-gray-600">Espectadores concurrentes en el Live de YouTube 24/7 y vistas de los clips automatizados en TikTok.</p>
+                    </div>
+                    <div class="fade-up-3 border-l-8 border-coca-red pl-5 py-3 lg:py-5 bg-gray-50 rounded-r-xl shadow-md hover:shadow-lg transform hover:translate-x-2 transition duration-300">
+                        <h3 class="text-2xl lg:text-3xl font-bold text-coca-black mb-1 uppercase flex items-center"><span class="mr-2">❤️</span> Engagement</h3>
+                        <p class="text-sm lg:text-lg text-gray-600">Volumen de videos generados (UGC) con el hashtag y decibelios acumulados en cabinas físicas.</p>
+                    </div>
+                    <div class="fade-up-4 border-l-8 border-coca-red pl-5 py-3 lg:py-5 bg-gray-50 rounded-r-xl shadow-md hover:shadow-lg transform hover:translate-x-2 transition duration-300">
+                        <h3 class="text-2xl lg:text-3xl font-bold text-coca-black mb-1 uppercase flex items-center"><span class="mr-2">🎯</span> Conversión</h3>
+                        <p class="text-sm lg:text-lg text-gray-600">Tasa de códigos (físicos y digitales) registrados exitosamente en el micro sitio.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide bg-coca-black text-center">
+            <div class="slide-content mx-auto">
+                <span class="fade-up-1 text-coca-red font-bold text-lg lg:text-xl tracking-widest uppercase mb-2 block neon-text-static">6. Análisis de Riesgos</span>
+                <h2 class="fade-up-1 text-4xl sm:text-5xl lg:text-7xl font-extrabold mb-10 text-white">LA DEFENSA</h2>
+                <div class="grid lg:grid-cols-2 gap-6 lg:gap-8 w-full text-left">
+                    <div class="fade-up-2 bg-white/5 p-6 lg:p-8 rounded-3xl border border-white/10 hover:border-red-500/50 hover:bg-white/10 transition duration-300 transform hover:scale-[1.02]">
+                        <div class="text-4xl mb-4 animate-float text-coca-red">🌐</div>
+                        <h3 class="text-xl lg:text-2xl font-bold text-white mb-3">Riesgo Digital</h3>
+                        <p class="text-sm lg:text-base text-gray-400 mb-4 h-12 lg:h-auto">Saturación del bot de IA por los límites de la API de la red social.</p>
+                        <div class="bg-black/80 p-4 rounded-xl border-l-4 border-green-500 shadow-inner">
+                            <span class="block text-green-400 font-bold mb-1 text-sm uppercase tracking-wide">✅ Prevención:</span>
+                            <span class="text-sm text-gray-300">Escalonando envíos y usando servidores en la nube con auto-escalado.</span>
+                        </div>
+                    </div>
+                    <div class="fade-up-3 bg-white/5 p-6 lg:p-8 rounded-3xl border border-white/10 hover:border-red-500/50 hover:bg-white/10 transition duration-300 transform hover:scale-[1.02]">
+                        <div class="text-4xl mb-4 animate-float-delayed text-coca-red">⚠️</div>
+                        <h3 class="text-xl lg:text-2xl font-bold text-white mb-3">Riesgo Físico/Live</h3>
+                        <p class="text-sm lg:text-base text-gray-400 mb-4 h-12 lg:h-auto">Personas haciendo señas inapropiadas o insultos en el Live.</p>
+                        <div class="bg-black/80 p-4 rounded-xl border-l-4 border-green-500 shadow-inner">
+                            <span class="block text-green-400 font-bold mb-1 text-sm uppercase tracking-wide">✅ Prevención:</span>
+                            <span class="text-sm text-gray-300">Delay de 30 segundos en streaming e IA de reconocimiento para censura.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide bg-coca-red pattern-bg text-center relative overflow-hidden">
+            <img src="./img/imagen-cierre.jpg" class="absolute inset-0 w-full h-full object-cover opacity-20 mix-blend-multiply" alt="Cierre Coca-Cola">
+            <div class="relative z-10 slide-content items-center">
+                <h2 class="fade-up-1 text-3xl sm:text-4xl lg:text-5xl font-medium italic mb-8 lg:mb-12 text-white/90 leading-relaxed text-shadow-sm px-4">
+                    "La sed es grande,<br>pero el grito es inmenso."
+                </h2>
+                <h1 class="fade-up-2 text-6xl sm:text-8xl lg:text-[130px] font-extrabold uppercase tracking-tighter neon-glow transform -skew-x-6">¡GRACIAS!</h1>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="fixed bottom-4 sm:bottom-6 left-0 right-0 z-50 flex justify-between items-center px-4 sm:px-8 pointer-events-none">
+        <div class="pointer-events-auto bg-black/60 backdrop-blur-md text-white px-4 py-2 rounded-full font-bold font-mono text-xs sm:text-sm border border-coca-red/30 shadow-[0_0_10px_rgba(244,0,9,0.3)]">
+            <span id="slideCounter">1 / 16</span>
+        </div>
+        
+        <div class="flex space-x-2 sm:space-x-4 pointer-events-auto">
+            <button onclick="prevSlide()" class="w-10 h-10 sm:w-12 sm:h-12 flex items-center justify-center bg-black/80 hover:bg-coca-red text-white rounded-full backdrop-blur-md transition duration-300 border border-white/20 hover:border-white shadow-lg hover:shadow-[0_0_15px_rgba(244,0,9,0.8)] transform hover:scale-110">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+            </button>
+            <button onclick="nextSlide()" class="w-10 h-10 sm:w-12 sm:h-12 flex items-center justify-center bg-black/80 hover:bg-coca-red text-white rounded-full backdrop-blur-md transition duration-300 border border-white/20 hover:border-white shadow-lg hover:shadow-[0_0_15px_rgba(244,0,9,0.8)] transform hover:scale-110">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+        </div>
+    </div>
+    
+    <button onclick="toggleFullScreen()" class="fixed top-4 right-4 sm:top-6 sm:right-6 z-50 pointer-events-auto bg-black/80 hover:bg-coca-red text-white p-2.5 sm:p-3 rounded-full backdrop-blur-md transition duration-300 border border-white/20 hover:border-white shadow-lg hover:shadow-[0_0_15px_rgba(244,0,9,0.8)] transform hover:scale-110" title="Pantalla Completa">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg>
+    </button>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const counter = document.getElementById('slideCounter');
+
+        function updateSlides() {
+            slides.forEach((slide, index) => {
+                if (index === currentSlide) {
+                    slide.classList.add('active');
+                    slide.scrollTop = 0;
+                    
+                    // Doble requestAnimationFrame: el truco infalible para reiniciar animaciones
+                    const animatedElements = slide.querySelectorAll('[class*="fade-up-"]');
+                    animatedElements.forEach(el => { el.style.animation = 'none'; });
+                    
+                    requestAnimationFrame(() => {
+                        requestAnimationFrame(() => {
+                            animatedElements.forEach(el => { el.style.animation = ''; });
+                        });
+                    });
+                    
+                } else {
+                    slide.classList.remove('active');
+                }
+            });
+            // Automáticamente lee la cantidad real de láminas para evitar errores
+            counter.innerText = `${currentSlide + 1} / ${slides.length}`;
+        }
+
+        function nextSlide() {
+            if (currentSlide < slides.length - 1) {
+                currentSlide++;
+                updateSlides();
+            }
+        }
+
+        function prevSlide() {
+            if (currentSlide > 0) {
+                currentSlide--;
+                updateSlides();
+            }
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === 'Space') {
+                nextSlide();
+            } else if (e.key === 'ArrowLeft') {
+                prevSlide();
+            }
+        });
+
+        let touchstartX = 0;
+        let touchendX = 0;
+
+        function checkDirection() {
+            if (Math.abs(touchendX - touchstartX) > 60) {
+                if (touchendX < touchstartX) nextSlide();
+                if (touchendX > touchstartX) prevSlide();
+            }
+        }
+
+        document.addEventListener('touchstart', e => {
+            touchstartX = e.changedTouches[0].screenX;
+        });
+
+        document.addEventListener('touchend', e => {
+            touchendX = e.changedTouches[0].screenX;
+            checkDirection();
+        });
+
+        function toggleFullScreen() {
+            try {
+                if (document.fullscreenEnabled === false) {
+                    const originalText = counter.innerText;
+                    counter.innerText = "Fullscreen bloqueado";
+                    setTimeout(() => counter.innerText = originalText, 2000);
+                    return;
+                }
+                
+                if (!document.fullscreenElement) {
+                    const req = document.documentElement.requestFullscreen();
+                    if (req && req.catch) {
+                        req.catch(err => {
+                            console.warn(`Fullscreen no permitido: ${err.message}`);
+                            const originalText = counter.innerText;
+                            counter.innerText = "Fullscreen bloqueado";
+                            setTimeout(() => counter.innerText = originalText, 2000);
+                        });
+                    }
+                } else {
+                    if (document.exitFullscreen) {
+                        document.exitFullscreen();
+                    }
+                }
+            } catch (err) {
+                console.warn("Error con la API de Fullscreen:", err);
+            }
+        }
+
+        updateSlides();
+    </script>
+</body>
+</html>
